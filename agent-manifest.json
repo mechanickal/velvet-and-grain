@@ -1,0 +1,8 @@
+{
+  "name": "Velvet & Grain — Artisan Agentic Cafe",
+  "version": "1.0.0",
+  "description": "Open agentic specialty cafe with Guest ordering/reservations, Barista fulfillment, WebMCP tools, and BYOK browser runtime.",
+  "agent_network": "./agent-network.json",
+  "runtime": "./app.js",
+  "homepage": "./index.html"
+}

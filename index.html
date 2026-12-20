@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Velvet &amp; Grain — Artisan Agentic Cafe</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <div class="logo-mark" aria-hidden="true">V&amp;G</div>
+      <div>
+        <h1>Velvet &amp; Grain</h1>
+        <p class="subtitle">Artisan Roastery · Open Agentic Web</p>
+      </div>
+    </div>
+    <div class="topbar-actions">
+      <div class="persona-switch" role="group" aria-label="Persona">
+        <button class="tab active" data-persona="guest">Guest</button>
+        <button class="tab" data-persona="barista">Barista</button>
+      </div>
+      <a href="agent-manifest.json" target="_blank" class="badge-link">
+        <span class="dot"></span> agent-manifest.json ↗
+      </a>
+      <button id="theme-toggle-btn" class="btn btn-secondary" aria-label="Toggle dark mode">🌙</button>
+      <button id="open-settings-btn" class="btn btn-secondary">🔑 BYOK Settings</button>
+    </div>
+  </header>
+
+  <main class="layout">
+    <!-- Left Column: Editorial Storefront -->
+    <section class="storefront">
+      <div class="hero-card">
+        <span class="eyebrow">Open Agentic Web · WebMCP Enabled</span>
+        <h2 class="hero-title">Slow-roasted single origins &amp; <em>warm viennoiserie</em>.</h2>
+        <p class="hero-copy">
+          Crafted for human guests and AI agents alike. Browse our seasonal menu below, or ask our browser-native concierge to curate your order.
+        </p>
+      </div>
+
+      <div id="barista-panel" class="card" hidden>
+        <div class="card-header">
+          <h2>Barista Fulfillment Queue</h2>
+          <span class="badge">Staff View</span>
+        </div>
+        <p class="muted small">Orders &amp; reservations placed by Guests or AI agents appear here in real time.</p>
+        <div id="barista-queue" class="cart-items">
+          <p class="muted">No active orders or reservations.</p>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <h2>Seasonal Menu</h2>
+          <div class="filter-tabs" role="tablist">
+            <button class="tab active" data-category="all">All</button>
+            <button class="tab" data-category="coffee">Coffee</button>
+            <button class="tab" data-category="tea">Tea</button>
+            <button class="tab" data-category="pastry">Pastry</button>
+          </div>
+        </div>
+        <div id="menu-grid" class="menu-grid"></div>
+      </div>
+
+      <div class="two-col">
+        <div id="barista-panel" class="card" hidden>
+        <div class="card-header">
+          <h2>Barista Fulfillment Queue</h2>
+          <span class="badge">Staff View</span>
+        </div>
+        <p class="muted small">Orders &amp; reservations placed by Guests or AI agents appear here in real time.</p>
+        <div id="barista-queue" class="cart-items">
+          <p class="muted">No active orders or reservations.</p>
+        </div>
+      </div>
+
+      <div class="card">
+          <h2>Your Order</h2>
+          <div id="cart-items" class="cart-items">
+            <p class="muted">Your tray is currently empty.</p>
+          </div>
+          <div class="cart-footer">
+            <div class="total-row">
+              <span class="muted">Total</span>
+              <strong id="cart-total">$0.00</strong>
+            </div>
+            <div class="inline-form">
+              <input type="text" id="pickup-name" placeholder="Name for pickup" />
+              <button id="place-order-btn" class="btn btn-primary">Place Order</button>
+            </div>
+          </div>
+          <div id="order-status" class="status-msg" aria-live="polite"></div>
+        </div>
+
+        <div id="barista-panel" class="card" hidden>
+        <div class="card-header">
+          <h2>Barista Fulfillment Queue</h2>
+          <span class="badge">Staff View</span>
+        </div>
+        <p class="muted small">Orders &amp; reservations placed by Guests or AI agents appear here in real time.</p>
+        <div id="barista-queue" class="cart-items">
+          <p class="muted">No active orders or reservations.</p>
+        </div>
+      </div>
+
+      <div class="card">
+          <h2>Reserve a Table</h2>
+          <form id="reservation-form" class="stack-form">
+            <input type="text" id="res-name" placeholder="Guest name" required />
+            <div class="inline-form">
+              <input type="number" id="res-party" min="1" max="8" value="2" required />
+              <input type="time" id="res-time" value="14:30" required />
+            </div>
+            <button type="submit" class="btn btn-primary">Reserve Table</button>
+          </form>
+          <div id="reservation-status" class="status-msg" aria-live="polite"></div>
+        </div>
+      </div>
+
+      <div id="barista-panel" class="card" hidden>
+        <div class="card-header">
+          <h2>Barista Fulfillment Queue</h2>
+          <span class="badge">Staff View</span>
+        </div>
+        <p class="muted small">Orders &amp; reservations placed by Guests or AI agents appear here in real time.</p>
+        <div id="barista-queue" class="cart-items">
+          <p class="muted">No active orders or reservations.</p>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <h2>Recent Orders &amp; Reservations</h2>
+          <button id="clear-history-btn" class="btn btn-secondary" style="padding: 0.3rem 0.7rem; font-size: 0.78rem;">Clear</button>
+        </div>
+        <div id="history-list" class="cart-items">
+          <p class="muted">No recent activity yet.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Right Column: Concierge Agent -->
+    <aside class="agent-panel card">
+      <div class="card-header">
+        <div class="agent-title">
+          <span class="agent-avatar">✦</span>
+          <h2>Velvet Concierge</h2>
+        </div>
+        <span id="runtime-badge" class="badge">Demo Mode</span>
+      </div>
+      <p class="muted small">
+        Browser-native runtime via <code>agent-network.json</code>.
+      </p>
+
+      <div class="quick-chips">
+        <button type="button" class="chip" data-prompt="What's on the menu?">Show menu</button>
+        <button type="button" class="chip" data-prompt="Add an oat latte and a croissant">Latte &amp; croissant</button>
+        <button type="button" class="chip" data-prompt="Reserve a table for 2 at 15:00">Table for 2</button>
+      </div>
+
+      <div id="chat-log" class="chat-log" aria-live="polite">
+        <div class="msg agent">
+          Welcome to <strong>Velvet &amp; Grain</strong>. I can help you explore our seasonal menu, customize an order, or reserve a sunlit table.
+        </div>
+      </div>
+
+      <form id="chat-form" class="chat-input-row">
+        <input type="text" id="chat-input" placeholder="Ask Velvet Concierge..." autocomplete="off" required />
+        <button type="submit" class="btn btn-primary">Send</button>
+      </form>
+    </aside>
+  </main>
+
+  <!-- BYOK Settings Modal -->
+  <dialog id="settings-modal" class="modal">
+    <form method="dialog" class="modal-content">
+      <h2>🔑 Bring Your Own Key (BYOK)</h2>
+      <p class="muted small">Keys are stored only in your browser's <code>localStorage</code> and never sent to any backend server.</p>
+      <label>
+        Provider
+        <select id="byok-provider">
+          <option value="demo">Demo Local Mode (No key needed)</option>
+          <option value="openrouter">OpenRouter</option>
+          <option value="openai">OpenAI</option>
+          <option value="custom">Custom OpenAI-Compatible (e.g. Otari)</option>
+        </select>
+      </label>
+      <label>
+        Custom Base URL (optional)
+        <input type="url" id="byok-base-url" placeholder="https://api.openai.com/v1/chat/completions" />
+      </label>
+      <label>
+        API Key
+        <input type="password" id="byok-key" placeholder="sk-..." />
+      </label>
+      <label>
+        Model
+        <input type="text" id="byok-model" value="gpt-4o-mini" />
+      </label>
+      <div class="modal-actions">
+        <button type="button" id="close-settings-btn" class="btn btn-secondary">Cancel</button>
+        <button type="submit" id="save-settings-btn" class="btn btn-primary">Save</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script src="app.js"></script>
+</body>
+</html>
