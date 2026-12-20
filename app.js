@@ -186,7 +186,21 @@ async function handleAgentPrompt(prompt) {
 }
 
 function runDemoAgent(prompt) {
-  const lower = prompt.toLowerCase();
+  const lower = prompt.toLowerCase().trim();
+  if (/^(hi|hello|hey|yo|good morning|good afternoon|good evening)\b/.test(lower)) {
+    return { text: "Hello! Welcome to Velvet & Grain. Would you like to see our menu, order a drink or pastry, or reserve a table?" };
+  }
+  if (/^(ok|okay|cool|great|nice|sounds good|got it|thanks|thank you)\b/.test(lower)) {
+    return { text: "You're welcome! Let me know if you'd like to add anything else, place your order, or book a table." };
+  }
+  if (lower.includes("cart") || lower.includes("summary") || lower.includes("total")) {
+    const summary = tools.get_order_summary();
+    if (!summary.items.length) return { text: "Your tray is currently empty. Try asking me to add an oat latte or croissant!", tool: "get_order_summary" };
+    return {
+      text: `You have ${summary.items.map((i) => `${i.quantity}x ${i.name}`).join(", ")} (Total: $${summary.total.toFixed(2)}).`,
+      tool: "get_order_summary"
+    };
+  }
   if (lower.includes("menu")) {
     return {
       text: "Our menu: " + MENU.map((m) => `${m.name} ($${m.price.toFixed(2)})`).join(", "),
